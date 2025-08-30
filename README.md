@@ -1,233 +1,176 @@
 # 🎨 Design Playbook for Bricks Builder
 
-A comprehensive design system framework and workflow generator for creating professional WordPress websites with Bricks Builder. Generate complete design systems, child themes, and page templates from brand analysis to finished product.
+**Generate professional WordPress child themes in minutes using Claude AI**
 
-## 🚀 Features
+This playbook provides structured prompts and templates to help you use Claude (or Claude Code) to generate complete, production-ready Bricks Builder child themes from your content and design requirements.
 
-- **Interactive Design Wizard** - Visual browser-based tool for generating design tokens
-- **Complete Theme Generator** - Creates WordPress child themes with all necessary files
-- **Design Token System** - Comprehensive color, typography, spacing, and animation tokens
-- **Page Template Builder** - Generates Bricks-compatible JSON templates for common pages
-- **Multiple Theme Variations** - Create distinct theme personalities from a single brand
-- **Automated Workflow** - From brand analysis to finished website in minutes
+## ✨ What This Is
 
-## 📋 Prerequisites
+A collection of:
+- **Prompt templates** that tell Claude exactly what to generate
+- **Ready-to-use CSS/PHP templates** as starting points
+- **Step-by-step guides** for the entire workflow
+- **Real examples** from successful projects
 
-- WordPress installed
-- Bricks Builder plugin (license required - get it at [bricksbuilder.io](https://bricksbuilder.io))
-- Python 3.x
-- Modern web browser
-- Text editor (VS Code recommended)
+## 🚀 Quick Start (5 Minutes)
 
-## 🎯 Quick Start
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/gbechtold/DesignPlaybook.git
-cd DesignPlaybook
-```
-
-### 2. Run the Master Generator
-
-```bash
-cd workflows
-python3 master-project-generator.py
-```
-
-The generator will prompt you for:
-- Bricks license key (optional - can be added later in WordPress)
-- Project name and details
-- Brand colors
+### 1. Gather Your Materials
+- Brand colors (hex codes)
+- Logo and sample content
 - Design style preference
-- Pages to generate
+
+### 2. Open Claude and Use Our Prompt
+```
+Copy the prompt from PROMPTS/theme-generation.md
+Replace placeholders with your information
+Submit to Claude
+```
 
 ### 3. Install Generated Theme
-
 ```bash
-# Copy theme to WordPress
-cp -r outputs/[your-project]/theme /path/to/wp-content/themes/bricks-[your-project]
+# Create theme folder
+wp-content/themes/bricks-yourname/
 
-# Activate in WordPress Admin
-# Appearance → Themes → Activate
+# Add generated files:
+- style.css
+- functions.php
+- Any additional files Claude creates
+
+# Activate in WordPress
 ```
 
-### 4. Import Bricks Style
+**That's it!** Your custom Bricks child theme is ready.
 
-1. Go to Bricks → Settings → Theme Styles
-2. Click Import
-3. Select `outputs/[your-project]/bricks-styles/theme-style.json`
-4. Set as Active Theme Style
-
-## 📁 Project Structure
+## 📁 What's Included
 
 ```
 DesignPlaybook/
-├── workflows/                      # Generator scripts and tools
-│   ├── master-project-generator.py # All-in-one generator
-│   ├── interactive-design-wizard.html # Visual token creator
-│   ├── design-token-generator.py   # Token generation script
-│   ├── bricks-theme-generator.py   # Theme generator
-│   └── brand-analysis-template.md  # Brand documentation template
-├── documentation/                   # Guides and documentation
-│   ├── pattern-library.md         # Component patterns
-│   └── bricks-integration-guide.md # Bricks specific guide
-├── outputs/                        # Generated projects (gitignored)
-├── templates/                      # Template files
-├── COMPLETE-PLAYBOOK.md           # Full workflow documentation
-├── PLAYBOOK-FILE-CHECKLIST.md     # Required files list
-└── README.md                       # This file
+├── 📝 PROMPTS/           # Copy-paste prompts for Claude
+│   ├── theme-generation.md      # Complete theme generator
+│   ├── design-analysis.md       # Analyze existing designs
+│   └── component-patterns.md    # Individual components
+│
+├── 📚 GUIDES/            # Step-by-step tutorials
+│   ├── quick-start.md          # 5-minute setup
+│   └── claude-workflow.md      # Advanced techniques
+│
+├── 🎨 TEMPLATES/         # Starting point files
+│   ├── style.css              # Base CSS structure
+│   └── functions.php          # Essential PHP functions
+│
+└── 📦 EXAMPLES/          # Real-world case studies
+    └── case-study-stillgraben.md   # Academic theme example
 ```
 
-## 🛠️ Available Tools
+## 🎯 How It Works
 
-### Interactive Design Wizard
-```bash
-# Open in browser
-open workflows/interactive-design-wizard.html
+1. **You provide** → Brand info, colors, content, style preference
+2. **Claude generates** → Complete theme files with your specifications
+3. **You install** → Copy files to WordPress, activate, done!
+
+No coding required. No complex tools. Just clear communication with Claude.
+
+## 💡 Why This Approach?
+
+**What didn't work:**
+- ❌ Python scripts that needed debugging
+- ❌ Complex HTML wizards
+- ❌ Automated generators that produced generic results
+
+**What actually works:**
+- ✅ Claude understands context and creates tailored solutions
+- ✅ Natural language is more flexible than forms
+- ✅ Instant iterations and refinements
+- ✅ Professional results in minutes
+
+## 📖 Example Prompt
+
 ```
-Visual tool for creating design tokens with real-time preview.
-
-### Design Token Generator
-```bash
-python3 workflows/design-token-generator.py
-```
-Generates design tokens from configuration files.
-
-### Theme Generator
-```bash
-python3 workflows/bricks-theme-generator.py --config theme-config.json
-```
-Creates complete WordPress child themes.
-
-## 🎨 Design System Components
-
-### Colors
-- Primary, secondary, and accent colors
-- Automatic shade generation
-- Semantic colors (success, warning, error)
-- Background and border colors
-
-### Typography
-- Heading and body font families
-- Responsive font scale (xs to 5xl)
-- Font weights and line heights
-- Support for Google Fonts
-
-### Spacing
-- Consistent spacing scale
-- Golden ratio based system
-- Responsive spacing values
-
-### Components
-- Buttons with hover states
-- Cards with shadows
-- Form elements
-- Navigation styles
-- Hero sections
-- Gallery grids
-
-## 📝 Workflow Phases
-
-### 1. Setup Phase
-- Install WordPress & Bricks
-- Configure environment
-- Create project structure
-
-### 2. Design Generation Phase
-- Analyze brand materials
-- Run design wizard
-- Generate design tokens
-- Create theme variations
-
-### 3. Theme Setup Phase
-- Generate child theme files
-- Install and activate theme
-- Import Bricks styles
-- Configure Google Fonts
-
-### 4. Page Generation Phase
-- Create page templates
-- Import to Bricks
-- Replace placeholder content
-- Add actual images
-
-## 🔧 Configuration
-
-### Project Configuration Example
-```json
-{
-  "project": {
-    "name": "My Project",
-    "slug": "my-project",
-    "description": "Custom Bricks website",
-    "author": "Your Name"
-  },
-  "brand": {
-    "primary_color": "#1E3A2F",
-    "secondary_color": "#C9A961",
-    "accent_color": "#F7F3ED",
-    "text_color": "#2C2C2C",
-    "background_color": "#FFFFFF"
-  },
-  "design": {
-    "style": "modern",
-    "fonts": "sans-serif",
-    "mood": "professional"
-  },
-  "pages": ["home", "about", "services", "contact"]
-}
+Create a Bricks child theme for a law firm:
+- Colors: Navy blue (#003366), gold (#B8860B), white
+- Style: Professional, trustworthy, modern but not trendy
+- Typography: Serif for headings, sans-serif for body
+- Include: Hero with CTA, service cards, testimonial slider
 ```
 
-## 🎯 Generated Output
+Claude will generate complete, customized files ready to use.
 
-Each project generates:
-- Complete WordPress child theme
-- Design token files (JSON, CSS, SCSS)
-- Bricks theme style JSON
-- Page template JSONs
-- Documentation and README
-- Demo page with components
+## 🛠️ Advanced Usage
+
+### Analyze Existing Designs
+```
+"Analyze apple.com and create a Bricks theme with similar aesthetics"
+```
+
+### Generate Specific Components
+```
+"Create a testimonial slider component with my brand colors"
+```
+
+### Fix Issues
+```
+"My theme isn't loading. Here's my style.css header: [paste]"
+```
+
+See `GUIDES/claude-workflow.md` for more techniques.
+
+## 🤝 Best Practices
+
+1. **Be specific** - Provide hex codes, not "blue"
+2. **Share context** - Explain your industry and audience
+3. **Include content** - Real text helps Claude match tone
+4. **Iterate** - Refine with follow-up requests
+5. **Test** - Always test in staging first
 
 ## 📚 Documentation
 
-- **[Complete Playbook](COMPLETE-PLAYBOOK.md)** - Full workflow documentation
-- **[File Checklist](PLAYBOOK-FILE-CHECKLIST.md)** - Required files and structure
-- **[Pattern Library](documentation/pattern-library.md)** - Component patterns
-- **[Bricks Integration](documentation/bricks-integration-guide.md)** - Bricks specific guide
+- [Quick Start Guide](GUIDES/quick-start.md) - Get running in 5 minutes
+- [Claude Workflow](GUIDES/claude-workflow.md) - Advanced techniques
+- [Theme Generation Prompt](PROMPTS/theme-generation.md) - Main template
+- [Component Patterns](PROMPTS/component-patterns.md) - UI components
+- [Case Study](EXAMPLES/case-study-stillgraben.md) - Real example
 
-## 🤝 Contributing
+## 🎨 What You Can Generate
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+- Complete child themes
+- Custom components
+- Page templates
+- Color schemes
+- Typography systems
+- Animation effects
+- Responsive layouts
+- Accessibility features
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+## 📋 Requirements
+
+- WordPress with Bricks Builder installed
+- Access to Claude or Claude Code
+- Basic WordPress knowledge (how to install themes)
+- Your brand materials
+
+## 🚦 Project Status
+
+Actively maintained and tested with:
+- Bricks Builder 1.9+
+- WordPress 6.0+
+- Claude 3.5 Sonnet
+
+## 📝 Contributing
+
+Share your successful prompts and generated themes! Pull requests welcome.
 
 ## 📄 License
 
-This project is open source and available under the [MIT License](LICENSE).
+MIT License - Use freely in your projects.
 
 ## 🙏 Acknowledgments
 
-- Built for [Bricks Builder](https://bricksbuilder.io) - The visual site builder for WordPress
-- Inspired by modern design systems and workflows
-- Community feedback and contributions
-
-## 📞 Support
-
-- **Issues**: [GitHub Issues](https://github.com/gbechtold/DesignPlaybook/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/gbechtold/DesignPlaybook/discussions)
-- **Documentation**: See the [Complete Playbook](COMPLETE-PLAYBOOK.md)
-
-## 🚦 Status
-
-This project is actively maintained and regularly updated with new features and improvements.
+- Built for [Bricks Builder](https://bricksbuilder.io) users
+- Powered by Claude AI's understanding of web development
+- Inspired by the principle: "Let AI do what it does best"
 
 ---
 
-**Note**: This is an independent project and is not officially affiliated with Bricks Builder. You need a valid Bricks Builder license to use the generated themes.
+**Remember**: Claude is your intelligent assistant. Communicate clearly, provide context, and iterate on the results. The best themes come from good conversations, not perfect prompts.
 
-Made with ❤️ for the WordPress and Bricks Builder community
+**Start now**: Open `GUIDES/quick-start.md` and have your theme ready in 5 minutes! 🚀
